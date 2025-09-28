@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equity Dilution Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-group input {
+            padding-right: 3rem;
+        }
+        .input-group span {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            padding-right: 0.75rem;
+            color: #6b7280;
+        }
+        .header-bg {
+            background-color: #4f46e5;
+        }
+        .recalculate-btn {
+            background-color: #4f46e5;
+            transition: background-color 0.3s;
+        }
+        .recalculate-btn:hover {
+            background-color: #4338ca;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="header-bg text-white p-6 rounded-xl mb-8 shadow-lg">
+            <h1 class="text-3xl font-bold">Iseekaigo Equity Dilution Calculator</h1>
+            <p class="mt-2 text-indigo-200">Model your company's equity distribution from Pre-seed to Series A.</p>
+        </div>
+
+        <!-- Calculator Body -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="calculator">
+
+            <!-- Pre-seed Round -->
+            <div id="preseed-card" class="card p-6 fade-in">
+                <h2 class="text-2xl font-semibold text-gray-800 border-b pb-3 mb-4">Pre-seed Round</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="preseed-ceo" class="block text-sm font-medium text-gray-700">CEO</label>
+                        <div class="input-group mt-1">
+                            <input type="number" id="preseed-ceo" value="60" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            <span>%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="preseed-cofounder" class="block text-sm font-medium text-gray-700">Co-founder</label>
+                        <div class="input-group mt-1">
+                            <input type="number" id="preseed-cofounder" value="15" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            <span>%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="preseed-esop" class="block text-sm font-medium text-gray-700">ESOP</label>
+                        <div class="input-group mt-1">
+                            <input type="number" id="preseed-esop" value="15" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            <span>%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="preseed-investor" class="block text-sm font-medium text-gray-700">New Investor Stake</label>
+                        <div class="input-group mt-1">
+                            <input type="number" id="preseed-investor" value="10" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            <span>%</span>
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-6 pt-4 border-t">
+                    <h3 class="font-semibold text-gray-700">Post-Investment Equity:</h3>
+                    <div id="preseed-results" class="mt-2 space-y-1 text-sm"></div>
+                    <div id="preseed-total" class="mt-2 font-bold text-gray-800"></div>
+                </div>
+            </div>
+
+            <!-- Seed Round -->
+            <div id="seed-card" class="card p-6 fade-in" style="animation-delay: 0.1s;">
+                <h2 class="text-2xl font-semibold text-gray-800 border-b pb-3 mb-4">Seed Round</h2>
+                 <div class="space-y-4">
+                     <div>
+                        <label for="seed-investor" class="block text-sm font-medium text-gray-700">New Investor Stake</label>
+                        <div class="input-group mt-1">
+                            <input type="number" id="seed-investor" value="20" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            <span>%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t">
+                    <h3 class="font-semibold text-gray-700">Post-Investment Equity:</h3>
+                    <div id="seed-results" class="mt-2 space-y-1 text-sm"></div>
+                    <div id="seed-total" class="mt-2 font-bold text-gray-800"></div>
+                </div>
+            </div>
+
+            <!-- Series A Round -->
+            <div id="seriesa-card" class="card p-6 fade-in" style="animation-delay: 0.2s;">
+                <h2 class="text-2xl font-semibold text-gray-800 border-b pb-3 mb-4">Series A</h2>
+                <div class="space-y-4">
+                     <div>
+                        <label for="seriesa-investor" class="block text-sm font-medium text-gray-700">New Investor Stake</label>
+                        <div class="input-group mt-1">
+                            <input type="number" id="seriesa-investor" value="15" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            <span>%</span>
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-6 pt-4 border-t">
+                    <h3 class="font-semibold text-gray-700">Post-Investment Equity:</h3>
+                    <div id="seriesa-results" class="mt-2 space-y-1 text-sm"></div>
+                    <div id="seriesa-total" class="mt-2 font-bold text-gray-800"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('#calculator input');
+
+            function calculate() {
+                // --- Pre-seed Calculation ---
+                const preseed = {
+                    ceo: parseFloat(document.getElementById('preseed-ceo').value) || 0,
+                    cofounder: parseFloat(document.getElementById('preseed-cofounder').value) || 0,
+                    esop: parseFloat(document.getElementById('preseed-esop').value) || 0,
+                    investor: parseFloat(document.getElementById('preseed-investor').value) || 0,
+                };
+                
+                const preseedTotalFounders = preseed.ceo + preseed.cofounder + preseed.esop;
+                
+                // This check ensures that if users change initial values, the total doesn't exceed 100% before dilution.
+                // We'll normalize it to 100 for the dilution calculation.
+                const preseedDilutionFactor = (100 - preseed.investor) / 100;
+                
+                const postPreseed = {
+                    ceo: preseed.ceo / preseedTotalFounders * 100 * preseedDilutionFactor,
+                    cofounder: preseed.cofounder / preseedTotalFounders * 100 * preseedDilutionFactor,
+                    esop: preseed.esop / preseedTotalFounders * 100 * preseedDilutionFactor,
+                    'Pre-seed Investor': preseed.investor
+                };
+                displayResults('preseed', postPreseed);
+
+                // --- Seed Calculation ---
+                const seedInvestorStake = parseFloat(document.getElementById('seed-investor').value) || 0;
+                const seedDilutionFactor = (100 - seedInvestorStake) / 100;
+                
+                const postSeed = {};
+                for (const party in postPreseed) {
+                    postSeed[party] = postPreseed[party] * seedDilutionFactor;
+                }
+                postSeed['Seed Investor'] = seedInvestorStake;
+                displayResults('seed', postSeed);
+
+                // --- Series A Calculation ---
+                const seriesAInvestorStake = parseFloat(document.getElementById('seriesa-investor').value) || 0;
+                const seriesADilutionFactor = (100 - seriesAInvestorStake) / 100;
+
+                const postSeriesA = {};
+                for (const party in postSeed) {
+                    postSeriesA[party] = postSeed[party] * seriesADilutionFactor;
+                }
+                postSeriesA['Series A Investor'] = seriesAInvestorStake;
+                displayResults('seriesa', postSeriesA);
+            }
+
+            function displayResults(round, data) {
+                const resultsContainer = document.getElementById(`${round}-results`);
+                const totalContainer = document.getElementById(`${round}-total`);
+                resultsContainer.innerHTML = '';
+                let total = 0;
+
+                const partyOrder = ['CEO', 'Co-founder', 'ESOP', 'Pre-seed Investor', 'Seed Investor', 'Series A Investor'];
+                
+                // Sort keys based on predefined order for consistent display
+                const sortedKeys = Object.keys(data).sort((a, b) => partyOrder.indexOf(a) - partyOrder.indexOf(b));
+
+                sortedKeys.forEach(party => {
+                    const value = data[party];
+                    if (value > 0) {
+                        total += value;
+                        const partyDiv = document.createElement('div');
+                        partyDiv.className = 'flex justify-between items-center';
+                        partyDiv.innerHTML = `
+                            <span class="text-gray-600">${party}:</span>
+                            <span class="font-medium text-gray-900">${value.toFixed(2)}%</span>
+                        `;
+                        resultsContainer.appendChild(partyDiv);
+                    }
+                });
+                
+                totalContainer.innerHTML = `
+                    <div class="flex justify-between items-center border-t mt-2 pt-2">
+                        <span>Total:</span>
+                        <span class="${total.toFixed(2) == 100.00 ? 'text-green-600' : 'text-red-600'}">${total.toFixed(2)}%</span>
+                    </div>
+                `;
+            }
+
+            inputs.forEach(input => {
+                input.addEventListener('input', calculate);
+            });
+
+            // Initial calculation on load
+            calculate();
+        });
+    </script>
+</body>
+</html>
